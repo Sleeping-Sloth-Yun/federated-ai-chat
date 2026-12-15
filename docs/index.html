@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="모두의 AI 참여 서비스의 API 연결 상태를 확인하는 독립 채팅 프로젝트입니다.">
   <title>모두의 AI Chat</title>
-  <link rel="stylesheet" href="./chat.css?v=full-palette">
-  <link rel="stylesheet" href="./workspace.css?v=full-palette">
-  <script type="module" src="./chat.js"></script>
+  <link rel="stylesheet" href="./chat.css?v=sidebar-tree">
+  <link rel="stylesheet" href="./workspace.css?v=sidebar-tree">
+  <script type="module" src="./chat.js?v=sidebar-tree"></script>
 </head>
 <body>
   <div class="app" id="app">
@@ -17,26 +17,33 @@
         <img class="brand-logo" src="./assets/modu-ai.png" alt="" width="86" height="24">
         <strong>Chat</strong>
       </a>
-      <div class="tree-actions">
-        <button class="nav-button new-chat" id="new-chat" type="button"><span aria-hidden="true">＋</span> 새 대화</button>
-        <button class="nav-button" id="new-folder" type="button"><span class="tree-icon folder-icon" aria-hidden="true"></span> 새 폴더</button>
-      </div>
-      <nav class="conversation-nav" aria-label="대화 폴더">
-        <button class="tree-root" id="tree-root" type="button" aria-pressed="true">대화 폴더 <span>최상위</span></button>
-        <ul class="chat-tree" id="chat-tree"></ul>
-        <p class="tree-empty" id="tree-empty">대화나 폴더를 만들 수 있습니다.</p>
+      <nav class="conversation-nav" aria-label="대화 목록">
+        <section class="tree-section" aria-labelledby="pinned-toggle">
+          <div class="tree-section-header">
+            <button class="tree-section-toggle" id="pinned-toggle" type="button" aria-expanded="true" aria-controls="pinned-tree">고정 <span class="chevron" aria-hidden="true"></span></button>
+          </div>
+          <ul class="chat-tree" id="pinned-tree"></ul>
+        </section>
+        <section class="tree-section" aria-labelledby="chats-toggle">
+          <div class="tree-section-header">
+            <button class="tree-section-toggle" id="chats-toggle" type="button" aria-expanded="true" aria-controls="chat-tree">대화 <span class="chevron" aria-hidden="true"></span></button>
+            <button class="tree-action" id="add-root" type="button" aria-label="대화에 추가" title="대화에 추가" aria-controls="tree-menu" aria-expanded="false">＋</button>
+          </div>
+          <ul class="chat-tree" id="chat-tree"></ul>
+        </section>
       </nav>
       <nav class="sidebar-footer" aria-label="설정과 저장소">
         <button class="nav-button" type="button" data-open-settings><span aria-hidden="true">⚙</span> 설정</button>
         <a class="nav-button" href="https://github.com/Sleeping-Sloth-Yun/federated-ai-chat"><span aria-hidden="true">↗</span> GitHub</a>
         <span class="project-credit">AI로 만든 프로젝트</span>
       </nav>
+      <div class="sidebar-resizer" id="sidebar-resizer" role="separator" aria-label="사이드바 너비" aria-orientation="vertical" aria-controls="sidebar" aria-valuemin="180" aria-valuemax="400" aria-valuenow="234" tabindex="0"></div>
     </aside>
 
     <main class="workspace">
       <header class="topbar">
         <div class="topbar-brand">
-          <button class="icon-button mobile-only" id="toggle-drawer" type="button" aria-label="대화 탐색" aria-controls="sidebar" aria-expanded="false">☰</button>
+          <button class="icon-button sidebar-toggle" id="toggle-drawer" type="button" aria-label="사이드바 접기" title="사이드바 접기" aria-controls="sidebar" aria-expanded="true"><span class="sidebar-toggle-icon" aria-hidden="true"></span></button>
           <img class="brand-logo mobile-only" src="./assets/modu-ai.png" alt="모두의 AI" width="64" height="18">
           <strong id="active-chat-name">대화</strong>
         </div>
@@ -152,6 +159,13 @@
     </div>
   </dialog>
 
+  <div class="tree-menu" id="tree-menu" popover aria-label="대화 및 폴더 작업" role="group">
+    <button type="button" id="menu-new-chat">새 대화</button>
+    <button type="button" id="menu-new-folder">새 폴더</button>
+    <button type="button" id="menu-pin-folder" hidden>폴더 고정</button>
+    <button type="button" id="menu-edit-folder" hidden>폴더 편집</button>
+  </div>
+
   <dialog class="settings" id="entry-dialog" aria-labelledby="entry-title">
     <form id="entry-form">
       <div class="settings-heading">
@@ -161,8 +175,10 @@
       <div class="settings-body entry-fields">
         <label for="entry-name">이름</label>
         <input id="entry-name" maxlength="80" required>
-        <label for="entry-parent">위치</label>
-        <select id="entry-parent"></select>
+        <div class="entry-location" id="entry-location" hidden>
+          <label for="entry-parent">위치</label>
+          <select id="entry-parent" disabled></select>
+        </div>
         <p class="request-status" id="entry-error" role="status"></p>
       </div>
       <div class="settings-footer">

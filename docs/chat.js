@@ -1,5 +1,6 @@
 import { mountAppearance } from "./appearance.js";
-import { mountConversationTree } from "./conversation-tree.js";
+import { mountConversationTree } from "./conversation-tree.js?v=sidebar-tree";
+import { mountSidebar } from "./sidebar.js";
 
 const form = document.querySelector("#composer");
 const input = document.querySelector("#message");
@@ -11,9 +12,6 @@ const conversation = document.querySelector("#conversation");
 const composerDot = document.querySelector("#composer-dot");
 const showConnections = document.querySelector("#show-connections");
 const serviceRows = [...document.querySelectorAll("[data-service]")];
-const app = document.querySelector("#app");
-const drawerToggle = document.querySelector("#toggle-drawer");
-const drawerBackdrop = document.querySelector("#close-drawer");
 const connectionWindow = document.querySelector("#connection-window");
 const connectionToggle = document.querySelector("#toggle-connections");
 
@@ -32,29 +30,7 @@ let chatAvailable = false;
 let statusRequest;
 let currentChat = null;
 
-function setDrawer(open) {
-  app.toggleAttribute("data-drawer", open);
-  drawerToggle.setAttribute("aria-expanded", String(open));
-  drawerBackdrop.hidden = !open;
-}
-
-function closeDrawer() {
-  setDrawer(false);
-}
-
-drawerToggle.addEventListener("click", () => setDrawer(!app.hasAttribute("data-drawer")));
-drawerBackdrop.addEventListener("click", () => {
-  closeDrawer();
-  drawerToggle.focus();
-});
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && app.hasAttribute("data-drawer") && !document.querySelector("dialog[open]")) {
-    closeDrawer();
-    drawerToggle.focus();
-  }
-});
-matchMedia("(min-width: 721px)").addEventListener("change", event => { if (event.matches) closeDrawer(); });
-
+const closeDrawer = mountSidebar();
 const preferences = mountAppearance();
 const directory = mountConversationTree({ showChat, closeDrawer, focusComposer: () => input.focus() });
 connectionWindow.addEventListener("toggle", () => {
