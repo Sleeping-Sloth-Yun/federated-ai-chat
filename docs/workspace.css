@@ -102,6 +102,6 @@
   .topbar img.mobile-only { display: block; }
   .sidebar { position: fixed; inset: 0 auto 0 0; z-index: 8; width: min(230px, 86vw); }
   .app[data-drawer] .sidebar { display: flex; }
-  .app[data-drawer] .drawer-backdrop { display: block; position: fixed; inset: 0; z-index: 7; padding: 0; border: 0; background: #10182384; }
+  .app[data-drawer] .drawer-backdrop { display: block; position: fixed; inset: 0; z-index: 7; padding: 0; border: 0; background: var(--backdrop); }
   .connection-panel { position: fixed; top: 60px; right: 10px; width: min(354px, calc(100% - 20px)); max-height: calc(100dvh - 70px); }
 }
