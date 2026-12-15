@@ -28,6 +28,10 @@ build/
 coverage/
 *.tsbuildinfo
 
+# Java / Maven
+target/
+*.class
+
 # Local data and logs
 *.log
 *.sqlite

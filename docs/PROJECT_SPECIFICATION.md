@@ -1,4 +1,4 @@
-# 모두의 AI — 통합형 연합 AI 플랫폼 개발 프로젝트
+# 모두의 AI Chat — 통합형 연합 AI 플랫폼 개발 프로젝트
 
 > **AI 작성 고지:** 이 기획서는 사용자의 아이디어와 지시에 따라 ChatGPT가 작성하고 Codex가 공개 저장소용으로 정리했습니다.
 
@@ -471,12 +471,12 @@ Orchestrator는 중립적인 조율 계층으로 운영하며 근거 기반의 �
 
 ## 12. 권장 기술 스택
 
-아래 기술은 초기 개발을 위한 후보이며, 기술적 검토 후 변경할 수 있다.
+채팅 데모의 서버는 Java와 Spring Boot를 사용한다. 저장소, 캐시, 배포 도구는 상세 설계에서 검토한다.
 
 | 영역 | 기술 후보 |
 |---|---|
-| Frontend | React, TypeScript |
-| Backend | Python, FastAPI |
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Java 21, Spring Boot |
 | Database | PostgreSQL |
 | Cache | Redis |
 | AI Integration | MCP, A2A, REST API |
@@ -484,7 +484,7 @@ Orchestrator는 중립적인 조율 계층으로 운영하며 근거 기반의 �
 | Task Queue | Redis 기반 작업 큐 또는 별도 메시지 브로커 |
 | Deployment | Docker |
 | Monitoring | OpenTelemetry, Prometheus, Grafana |
-| Testing | Pytest, Playwright |
+| Testing | Java API 통합 검사, 브라우저 검증 |
 
 초기 프로토타입은 과도한 인프라 구축을 피하고 로컬 환경에서 실행 가능한 모듈형 구조로 구현한다.
 

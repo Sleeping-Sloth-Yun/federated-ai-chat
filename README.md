@@ -1,4 +1,4 @@
-# Federated AI Chat
+# 모두의 AI Chat
 
 > **AI로 만든 프로젝트입니다.** 사용자의 아이디어와 지시에 따라 ChatGPT/Codex를 활용해 기획하고 문서와 채팅 데모를 작성했습니다.
 
@@ -41,13 +41,15 @@ MCP, A2A, REST API는 검토 중인 연동 방식입니다. 각 서비스의 공
 
 ## 로컬에서 열기
 
-Node.js 22 이상이 필요합니다. 별도 패키지 설치 없이 저장소에서 다음을 실행하세요.
+Java 서버는 Spring Boot를 사용합니다. JDK 21 이상이 필요하며, `JAVA_HOME`을 설정한 환경에서는 해당 JDK 경로를 지정하세요. 첫 실행 때 Maven Wrapper가 빌드 도구와 의존성을 내려받습니다.
 
-```sh
-npm start
+```powershell
+.\mvnw.cmd spring-boot:run
 ```
 
-브라우저에서 [http://127.0.0.1:3000](http://127.0.0.1:3000)을 열면 채팅 화면이 같은 서버의 `POST /api/chat`에 요청합니다. 요청은 `{"messages":["여행 계획을 도와줘"],"mode":"auto"}` 형태이며, `mode`는 `auto` 또는 `review`입니다. 서버는 가상 담당자와 미리 정한 예시 응답을 반환합니다. GitHub Pages에서는 동일한 데모가 브라우저에서 실행됩니다.
+macOS와 Linux에서는 `./mvnw spring-boot:run`을 실행하세요.
+
+브라우저에서 [http://127.0.0.1:3000](http://127.0.0.1:3000)을 열면 Java 서버의 `POST /api/chat`으로 요청을 보냅니다. 요청은 `{"messages":["여행 계획을 도와줘"],"mode":"auto"}` 형태이며, `mode`는 `auto` 또는 `review`입니다. GitHub Pages에서는 같은 예시 응답 데이터를 브라우저에서 처리합니다.
 
 ## 문서
 

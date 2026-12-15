@@ -13,7 +13,7 @@ const usesLocalApi = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostn
 let history = [];
 let pending = false;
 
-if (usesLocalApi) document.querySelector("#transport-label").textContent = "로컬 데모 API";
+if (usesLocalApi) document.querySelector("#transport-label").textContent = "Java 데모 API";
 
 function appendMessage({ sender, text, review, user = false }) {
   const item = document.createElement("li");
