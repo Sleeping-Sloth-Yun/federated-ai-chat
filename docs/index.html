@@ -3,70 +3,138 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="하나의 대화창에서 AI 선택과 교차 검토를 체험하는 독립 프로젝트입니다.">
+  <meta name="description" content="모두의 AI 참여 서비스의 API 연결 상태를 확인하는 독립 채팅 프로젝트입니다.">
   <title>모두의 AI Chat</title>
   <link rel="stylesheet" href="./chat.css">
   <script type="module" src="./chat.js"></script>
 </head>
 <body>
   <div class="app">
-    <aside class="sidebar" aria-label="채팅과 프로젝트 정보">
+    <aside class="sidebar" aria-label="프로젝트 메뉴">
       <a class="brand" href="./" aria-label="모두의 AI Chat 홈">
-        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span>모두의 <strong>AI Chat</strong></span>
-      </a>
-      <button class="new-chat" id="new-chat" type="button"><span aria-hidden="true">＋</span> 새 대화</button>
-      <section class="connections" aria-labelledby="connection-title">
-        <h2 id="connection-title">공식 연동 상태</h2>
-        <ul>
-          <li><span class="provider-icon skt" aria-hidden="true">S</span><span>에이닷올<small>SK텔레콤</small></span></li>
-          <li><span class="provider-icon kt" aria-hidden="true">K</span><span>이음큐브<small>KT</small></span></li>
-          <li><span class="provider-icon kakao" aria-hidden="true">K</span><span>톡톡박사<small>카카오</small></span></li>
-        </ul>
-        <p>세 서비스의 공개 대화 API를 확인 중입니다.</p>
-        <a href="https://github.com/Sleeping-Sloth-Yun/federated-ai-chat/blob/main/docs/INTEGRATION_STATUS.md">조사 결과 보기 <span aria-hidden="true">↗</span></a>
-      </section>
-      <div class="sidebar-footer">
-        <a href="https://github.com/Sleeping-Sloth-Yun/federated-ai-chat">GitHub <span aria-hidden="true">↗</span></a>
-        <span>AI로 만든 프로젝트</span>
-      </div>
-    </aside>
-    <main class="main">
-      <header class="topbar">
+        <span class="project-mark" aria-hidden="true"></span>
         <strong>모두의 AI Chat</strong>
-        <span class="status"><i aria-hidden="true"></i><span id="transport-label">모의 응답</span></span>
-      </header>
-      <div class="conversation" id="conversation">
-        <section class="welcome" id="welcome">
-          <span class="welcome-mark brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-          <h1>무엇을 도와드릴까요?</h1>
-          <p>질문을 보내면 내용에 맞는 가상 담당자가 응답합니다.</p>
-          <div class="examples" aria-label="예시 질문">
-            <button class="example" type="button" data-prompt="부산 당일치기 여행 일정 예시를 만들어줘."><span class="example-icon" aria-hidden="true">↗</span><span><strong>일정 계획</strong><small>부산 당일치기 여행 일정</small></span></button>
-            <button class="example" type="button" data-prompt="청년 지원 공고에서 어떤 항목을 확인해야 해?"><span class="example-icon" aria-hidden="true">≡</span><span><strong>생활 안내</strong><small>청년 지원 공고 읽기</small></span></button>
-            <button class="example" type="button" data-prompt="두 안내문의 내용이 다를 때 어떻게 비교해?"><span class="example-icon" aria-hidden="true">✓</span><span><strong>근거 확인</strong><small>서로 다른 안내문 비교</small></span></button>
-          </div>
-        </section>
-        <ol class="messages" id="messages" aria-label="대화 메시지" aria-live="polite" aria-relevant="additions text"></ol>
-      </div>
-      <div class="composer-area">
-        <div class="composer-width">
-          <form class="composer" id="composer">
-            <label class="sr-only" for="message">메시지</label>
-            <textarea id="message" name="message" rows="2" maxlength="2000" placeholder="메시지를 입력하세요" required></textarea>
-            <div class="composer-actions">
-              <label for="mode" class="mode-label"><span class="sr-only">응답 방식</span>
-                <select id="mode" name="mode"><option value="auto">자동 선택</option><option value="review">교차 검토 시뮬레이션</option></select>
-              </label>
-              <button id="send" class="send" type="submit"><span>보내기</span><span aria-hidden="true">↑</span></button>
-            </div>
-          </form>
-          <p id="request-status" class="request-status" role="status"></p>
-          <p class="composer-note">모의 응답이며 실제 AI 서비스에 질문을 보내지 않습니다.</p>
-          <div class="mobile-links"><a href="https://github.com/Sleeping-Sloth-Yun/federated-ai-chat/blob/main/docs/INTEGRATION_STATUS.md">공식 연동 상태 ↗</a><span>AI로 만든 프로젝트</span></div>
+      </a>
+      <button class="nav-button new-chat" type="button" data-new-chat><span aria-hidden="true">＋</span> 새 대화</button>
+      <nav class="sidebar-footer" aria-label="설정과 저장소">
+        <button class="nav-button" type="button" data-open-settings><span aria-hidden="true">⚙</span> 설정</button>
+        <a class="nav-button" href="https://github.com/Sleeping-Sloth-Yun/federated-ai-chat"><span aria-hidden="true">↗</span> GitHub</a>
+        <span class="project-credit">AI로 만든 프로젝트</span>
+      </nav>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div class="topbar-brand">
+          <button class="icon-button mobile-only" type="button" data-new-chat aria-label="새 대화" title="새 대화">＋</button>
+          <strong>모두의 AI Chat</strong>
         </div>
+        <div class="topbar-actions">
+          <button class="icon-button mobile-only" type="button" data-open-settings aria-label="설정" title="설정">⚙</button>
+          <details class="connections" id="connections">
+            <summary class="connection-toggle">
+              <span class="status-dot disconnected" id="connection-dot" aria-hidden="true"></span>
+              <span>연동 상태</span>
+              <span class="connection-count" id="connection-count" aria-label="응답 가능한 서비스 0개, 전체 3개">0 / 3</span>
+              <span class="connection-track" aria-hidden="true"></span>
+              <span class="chevron" aria-hidden="true"></span>
+            </summary>
+            <section class="connection-panel" aria-labelledby="connection-title">
+              <div class="panel-heading">
+                <div>
+                  <h2 id="connection-title">공식 연동 상태</h2>
+                  <p>이 채팅에서 확인한 API 연결 상태입니다.</p>
+                </div>
+                <button class="icon-button" id="close-connections" type="button" aria-label="연동 상태 접기" title="연동 상태 접기">×</button>
+              </div>
+              <ul class="service-list" id="service-list" aria-live="polite">
+                <li class="service-row" data-service="adot-all">
+                  <span class="service-logo"><img src="./assets/adot-all.png" alt="" width="50" height="24"></span>
+                  <span class="service-name"><strong>에이닷올</strong><small>SK텔레콤</small></span>
+                  <span class="status-chip disconnected" data-service-status>끊김</span>
+                </li>
+                <li class="service-row" data-service="eeumcube">
+                  <span class="service-logo"><img src="./assets/eeumcube.png" alt="" width="50" height="24"></span>
+                  <span class="service-name"><strong>이음큐브</strong><small>KT</small></span>
+                  <span class="status-chip disconnected" data-service-status>끊김</span>
+                </li>
+                <li class="service-row" data-service="toktok-baksa">
+                  <span class="service-logo"><img src="./assets/toktok-baksa.png" alt="" width="50" height="24"></span>
+                  <span class="service-name"><strong>톡톡박사</strong><small>카카오</small></span>
+                  <span class="status-chip disconnected" data-service-status>끊김</span>
+                </li>
+              </ul>
+              <details class="status-guide">
+                <summary><span class="chevron" aria-hidden="true"></span> 상태 기준</summary>
+                <dl>
+                  <div><dt><span class="status-chip healthy">좋음</span></dt><dd>정상적으로 응답</dd></div>
+                  <div><dt><span class="status-chip degraded">나쁨</span></dt><dd>응답 지연 또는 일부 기능 제한</dd></div>
+                  <div><dt><span class="status-chip maintenance">점검</span></dt><dd>유지보수 중</dd></div>
+                  <div><dt><span class="status-chip error">오류</span></dt><dd>요청 처리 실패</dd></div>
+                  <div><dt><span class="status-chip outage">장애</span></dt><dd>연결된 서비스가 응답 불가</dd></div>
+                  <div><dt><span class="status-chip disconnected">끊김</span></dt><dd>API 연결이 구성되지 않았거나 끊어짐</dd></div>
+                </dl>
+              </details>
+              <div class="panel-footer">
+                <a class="source-link" href="https://ai4all.go.kr/page/about"><img src="./assets/modu-ai.png" width="48" height="15" alt=""><span>로고 출처 <span aria-hidden="true">↗</span></span></a>
+                <a href="https://github.com/Sleeping-Sloth-Yun/federated-ai-chat/blob/main/docs/INTEGRATION_STATUS.md">연동 조사 <span aria-hidden="true">↗</span></a>
+              </div>
+            </section>
+          </details>
+        </div>
+      </header>
+
+      <div class="conversation" id="conversation">
+        <section class="welcome" id="welcome" aria-labelledby="welcome-title">
+          <span class="project-mark welcome-mark" aria-hidden="true"></span>
+          <h1 id="welcome-title">무엇을 도와드릴까요?</h1>
+          <p id="welcome-status">공식 API가 연결되면 여기에서 대화할 수 있습니다.</p>
+          <button class="outline-button" id="show-connections" type="button" aria-controls="connections" aria-expanded="false">서비스 연동 상태 보기 <span aria-hidden="true">↗</span></button>
+        </section>
+        <ol class="messages" id="messages" aria-label="대화 메시지" aria-live="polite" aria-relevant="additions text" hidden></ol>
+      </div>
+
+      <div class="composer-area">
+        <form class="composer" id="composer">
+          <label class="sr-only" for="message">메시지</label>
+          <textarea id="message" name="message" rows="2" maxlength="2000" placeholder="메시지를 입력하세요" aria-describedby="connection-hint keyboard-hint"></textarea>
+          <div class="composer-actions">
+            <p class="composer-status" id="connection-hint"><span class="status-dot disconnected" id="composer-dot" aria-hidden="true"></span><span id="connection-hint-text">연결된 공식 서비스 없음</span></p>
+            <button class="send" id="send" type="submit" aria-label="보내기" title="보내기" disabled>↑</button>
+          </div>
+        </form>
+        <div class="composer-footer">
+          <p id="keyboard-hint">Enter로 전송 · Shift+Enter로 줄바꿈</p>
+          <p class="mobile-credit">AI로 만든 프로젝트</p>
+        </div>
+        <p class="request-status" id="request-status" role="status"></p>
       </div>
     </main>
   </div>
+
+  <dialog class="settings" id="settings" aria-labelledby="settings-title">
+    <div class="settings-heading">
+      <h2 id="settings-title">설정</h2>
+      <form method="dialog"><button class="icon-button" type="submit" aria-label="설정 닫기" title="설정 닫기">×</button></form>
+    </div>
+    <div class="settings-body">
+      <div class="setting-row">
+        <label for="theme"><strong>테마</strong><small>화면 색상을 선택합니다.</small></label>
+        <select id="theme"><option value="system">시스템 설정</option><option value="light">라이트</option><option value="dark">다크</option></select>
+      </div>
+      <div class="setting-row">
+        <label for="text-size"><strong>대화 글자 크기</strong><small>입력창과 대화 메시지에 적용합니다.</small></label>
+        <select id="text-size"><option value="regular">기본</option><option value="large">크게</option></select>
+      </div>
+      <div class="setting-row">
+        <label for="send-keys"><strong>키보드 전송</strong><small>메시지를 보낼 때 사용할 키를 선택합니다.</small></label>
+        <select id="send-keys"><option value="enter">Enter</option><option value="modifier">Ctrl/⌘ + Enter</option></select>
+      </div>
+    </div>
+    <div class="settings-footer">
+      <button class="plain-button" id="restore-settings" type="button">기본값 복원</button>
+      <form method="dialog"><button class="primary-button" type="submit">완료</button></form>
+    </div>
+  </dialog>
 </body>
 </html>

@@ -1,0 +1,8 @@
+{
+  "chatAvailable": false,
+  "services": [
+    { "id": "adot-all", "status": "disconnected" },
+    { "id": "eeumcube", "status": "disconnected" },
+    { "id": "toktok-baksa", "status": "disconnected" }
+  ]
+}

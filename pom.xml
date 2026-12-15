@@ -34,8 +34,8 @@
                     <include>index.html</include>
                     <include>chat.css</include>
                     <include>chat.js</include>
-                    <include>demo-chat.js</include>
-                    <include>demo-agents.json</include>
+                    <include>service-status.json</include>
+                    <include>assets/*.png</include>
                 </includes>
             </resource>
         </resources>

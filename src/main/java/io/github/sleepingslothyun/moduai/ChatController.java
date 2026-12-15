@@ -2,12 +2,13 @@ package io.github.sleepingslothyun.moduai;
 
 import jakarta.servlet.http.HttpServletRequest;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.core.io.Resource;
 import org.springframework.http.CacheControl;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
 import tools.jackson.core.JacksonException;
@@ -21,11 +22,17 @@ class ChatController {
     private static final int MAX_MESSAGE_LENGTH = 2_000;
 
     private final JsonMapper mapper;
-    private final DemoChatService chat;
 
-    ChatController(JsonMapper mapper, DemoChatService chat) {
+    ChatController(JsonMapper mapper) {
         this.mapper = mapper;
-        this.chat = chat;
+    }
+
+    @GetMapping(path = "/api/status", produces = MediaType.APPLICATION_JSON_VALUE)
+    ResponseEntity<Resource> status() {
+        return ResponseEntity.ok()
+                .contentType(MediaType.APPLICATION_JSON)
+                .cacheControl(CacheControl.noStore())
+                .body(new ClassPathResource("static/service-status.json"));
     }
 
     @PostMapping(path = "/api/chat", consumes = MediaType.APPLICATION_JSON_VALUE,
@@ -55,7 +62,6 @@ class ChatController {
             return error(400, "메시지와 응답 방식을 확인해 주세요.");
         }
 
-        List<String> history = new ArrayList<>(messages.size());
         for (JsonNode message : messages) {
             if (!message.isString()) {
                 return error(400, "각 메시지는 1자 이상 2,000자 이하여야 합니다.");
@@ -64,10 +70,8 @@ class ChatController {
             if (text.isBlank() || text.length() > MAX_MESSAGE_LENGTH) {
                 return error(400, "각 메시지는 1자 이상 2,000자 이하여야 합니다.");
             }
-            history.add(text.strip());
         }
-        return ResponseEntity.ok().cacheControl(CacheControl.noStore())
-                .body(chat.reply(history, mode.equals("review")));
+        return error(503, "연결된 공식 AI 서비스가 없습니다.");
     }
 
     private ResponseEntity<Map<String, String>> error(int status, String message) {
