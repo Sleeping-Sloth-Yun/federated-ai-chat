@@ -1,0 +1,8 @@
+{
+  "name": "federated-ai-chat",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node server.mjs" }
+}
