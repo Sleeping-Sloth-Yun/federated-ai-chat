@@ -32,8 +32,8 @@
                 <targetPath>static</targetPath>
                 <includes>
                     <include>index.html</include>
-                    <include>chat.css</include>
-                    <include>chat.js</include>
+                    <include>*.css</include>
+                    <include>*.js</include>
                     <include>service-status.json</include>
                     <include>assets/*.png</include>
                 </includes>
